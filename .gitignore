@@ -51,3 +51,6 @@ terraform.tfvars
 .terraform.lock.hcl
 README.md
 .venv
+.env
+Dockerfile
+docker-compose.yml
