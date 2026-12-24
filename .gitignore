@@ -1,0 +1,53 @@
+# -----------------------------
+# IDE
+# -----------------------------
+.idea/
+.vscode/
+
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# -----------------------------
+# Environment Variables
+# -----------------------------
+.env
+key.json
+**/simple_auth_manager_passwords.json.generated
+**/connection.py
+# -----------------------------
+# dbt
+# -----------------------------
+logs/
+target/
+dbt_packages/
+
+# Ignore Docker Compose
+airflow_poc_list/docker-compose.yml
+# -----------------------------
+# Operating System
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Python Packaging
+# -----------------------------
+build/
+dist/
+*.egg-info/
+
+# -----------------------------
+# Terraform (Future POCs)
+# -----------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.terraform.lock.hcl
+README.md
+.venv
