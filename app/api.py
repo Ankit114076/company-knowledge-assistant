@@ -12,7 +12,9 @@ from .rag import answer_with_docs_async
 from .ingest import run_ingest_async
 
 app = FastAPI(title="Company Knowledge Assistant")
-
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
 # Static frontend
 static_dir = Path(__file__).with_name("static")
 app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
@@ -39,7 +41,7 @@ async def _ingest_job():
     _ingest_last.update({"status": "running", "started_at": time.time(), "finished_at": None, "stats": None, "error": None})
     try:
         #TODO: RUN INGESTION
-        stats = None
+        stats = await run_ingest_async()
 
         _ingest_last.update({"status": "succeeded", "finished_at": time.time(), "stats": stats})
     except Exception as e:
@@ -52,22 +54,30 @@ async def kick_off_ingest():
         if _ingest_task and not _ingest_task.done():
             return JSONResponse({"ok": False, "message": "Ingestion already running"}, status_code=409)
         #TODO: Create Ingestion Task
+        _ingest_task = asyncio.create_task(_ingest_job())
     return {"ok": True, "message": "Ingestion started"}
 
 @app.get("/ingest/status")
 async def ingest_status():
     return {"ok": True, **_ingest_last}
 
+
 @app.post("/ask")
 async def ask(q: Ask):
     start = time.perf_counter()
-    
-    #TODO: Call RAG
-   
-    
+
+    # Search across all document categories
+    category = None
+
+    answer, sources, contexts = await answer_with_docs_async(
+        q.question, category
+    )
 
     elapsed = time.perf_counter() - start
     print(f"⏱️ /ask execution took {elapsed:.2f} seconds")
-    
 
-    
+    return {
+        "answer": answer,
+        "sources": sources,
+        "contexts": contexts
+    }
