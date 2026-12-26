@@ -54,3 +54,7 @@ README.md
 .env
 Dockerfile
 docker-compose.yml
+.venv/
+.venv311/
+venv/
+__pycache__/

@@ -8,7 +8,10 @@ from ragas import SingleTurnSample, EvaluationDataset
 from langchain_openai import ChatOpenAI
 from ragas.metrics import faithfulness, answer_relevancy, context_precision, context_recall
 from ragas.run_config import RunConfig
-
+from dotenv import load_dotenv
+from pathlib import Path
+load_dotenv()
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 oai_llm = ChatOpenAI(model="gpt-4o-mini")
 
 def load_jsonl(path):
@@ -54,7 +57,7 @@ async def evaluate_rag_system(test_path="../seed/qna_test.json"):
 
     ds = EvaluationDataset(results)
     metrics = [faithfulness,answer_relevancy,context_precision,context_recall]
-    run_config = RunConfig(max_workers=16,timeout = 30)
+    run_config = RunConfig(max_workers=2, timeout=120)
     eval_result = evaluate(dataset=ds,metrics=metrics,llm=oai_llm,run_config=run_config)
     print("RAGAS Evals Results")
     print_eval_res(eval_result)
